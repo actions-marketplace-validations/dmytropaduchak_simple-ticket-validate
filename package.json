@@ -1,0 +1,27 @@
+{
+  "name": "simple-ticket-validate",
+  "version": "0.1.0",
+  "description": "Require a ticket or issue key in the pull request title or body.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node20 --outfile=dist/index.js --format=cjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "github-actions",
+    "jira",
+    "linear",
+    "issues"
+  ],
+  "author": "Dmytro Paduchak",
+  "license": "MIT",
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "@actions/github": "^6.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "esbuild": "^0.25.1",
+    "typescript": "^5.8.2"
+  }
+}

@@ -1,0 +1,22 @@
+name: Simple Ticket Validate
+description: Require a ticket or issue key in the pull request title or body.
+author: Dmytro Paduchak
+branding:
+  icon: tag
+  color: blue
+inputs:
+  github-token:
+    description: Token to read PR data and post sticky comments.
+    required: false
+    default: ${{ github.token }}
+  fail-on:
+    description: "none = report only; medium or high = fail when findings match."
+    required: false
+    default: none
+  pattern:
+    description: Regex for accepted ticket keys (JS source, no slashes).
+    required: false
+    default: "(#\\d+|[A-Z][A-Z0-9]+-\\d+)"
+runs:
+  using: node20
+  main: dist/index.js
